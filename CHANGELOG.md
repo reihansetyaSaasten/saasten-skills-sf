@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.1 · 2026-12-15
+- `saasten-cursor-prompt`: pertanyaan "perbandingan Manual vs AI" dihapus (aturan tanpa solusi hanya berlaku bila user menyebut assessment); org kerja dicek sendiri lewat `sf config get target-org` dan TAF dideteksi dari kode, tidak ditanyakan; jenis task mengikuti 11 jenis katalog C5; acceptance criteria diusulkan otomatis bila belum ada
+
 ## 0.7.0 · 2026-12-15
 - Dukungan Claude Code: folder `claude-rules/` (rules dengan `paths`), `scripts/sync-claude-rules.py`, opsi install `--claude-project` / `--claude-user` (`-ClaudeProject` / `-ClaudeUser`), prompt install Claude Code di README
 
