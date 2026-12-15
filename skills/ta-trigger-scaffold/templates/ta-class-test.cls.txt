@@ -1,0 +1,32 @@
+@IsTest
+private class TA_AT_{{Object}}_{{Context}}_{{Aksi}}Test {
+    private static final String TEST_PREFIX_STR = '{{TEST_PREFIX}}';
+    private static final Integer BULK_SIZE_INT = 200;
+
+    @TestSetup
+    static void setupData() {
+        // Pakai TestDataFactory; nama record diawali TEST_PREFIX_STR
+    }
+
+    @IsTest
+    static void shouldProcessWhenConditionMet() {
+        // Arrange
+
+        Test.startTest();
+        // Act: update record sehingga kondisi terpenuhi
+        Test.stopTest();
+
+        // Assert: hasil yang diharapkan, dengan pesan
+        // Assert.areEqual(expected, actual, 'Pesan yang menjelaskan harapan');
+    }
+
+    @IsTest
+    static void shouldSkipWhenConditionNotMet() {
+        // Kasus negatif: tidak ada perubahan yang memicu aksi
+    }
+
+    @IsTest
+    static void shouldHandleBulkRecords() {
+        // 200 record dalam satu transaksi; pastikan tidak kena governor limit
+    }
+}
