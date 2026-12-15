@@ -1,0 +1,31 @@
+@IsTest
+private class {{Function}}ServiceTest {
+    private static final String TEST_PREFIX = '{{TEST_PREFIX}}';
+    private static final Integer BULK_SIZE = 200;
+
+    @TestSetup
+    static void setupData() {
+        // Create test records with TEST_PREFIX in the name
+    }
+
+    @IsTest
+    static void shouldProcessWhenConditionMet() {
+        // Arrange
+
+        Test.startTest();
+        // Act: update records so the condition is met
+        Test.stopTest();
+
+        // Assert.areEqual(expected, actual, 'Describe the expected behavior');
+    }
+
+    @IsTest
+    static void shouldSkipWhenConditionNotMet() {
+        // Negative case: no relevant change, nothing should happen
+    }
+
+    @IsTest
+    static void shouldHandleBulkRecords() {
+        // 200 records in one transaction without hitting governor limits
+    }
+}
