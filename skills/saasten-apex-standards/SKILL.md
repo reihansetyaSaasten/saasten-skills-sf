@@ -54,9 +54,9 @@ Boolean tanpa suffix, cukup prefix `is` / `has`. Konstanta `UPPER_SNAKE_CASE`. C
 | Date | `xxxDate` | `startDate` |
 | DateTime | `xxxDateTm` | `createdDateTm` |
 | Time | `xxxTime` | `reminderTime` |
-| Id | `xxxId` | `sampleRequestId` |
+| ID | `xxxID` | `sampleRequestID` |
 
-- `Id` ditulis `Id`, bukan `ID`.
+- Variabel Id tunggal memakai suffix `ID` (mis. `accountID`), mengikuti Saasten Naming Conventions. Di dalam nama collection tetap `Id`: `ownerIdSet`, `accountByIdMap`.
 - Collection hanya memakai suffix collection: `nameList`, bukan `nameStrList`.
 - Map memakai pola `<value>By<key>Map`, mis. `accountByIdMap`, `contactByEmailMap`.
 - Long belum punya suffix resmi. Jika muncul, tanyakan suffix yang diinginkan user; jangan mengarang.
@@ -95,7 +95,7 @@ ApexDoc `@description` di class dan method public.
 - Nama class: `TA_[Initial]_[ObjectAlias]_[Event]_[Function]`.
   - Initial: `AT` (Automation), `VR` (Validation), `QR` (Query).
   - Event: `BI`, `BU`, `BD`, `AI`, `AU`.
-  - Contoh: `TA_AT_Oppty_BU_SyncCloseDate`.
+  - Contoh: `TA_AT_Opp_BU_SyncCloseDate`.
 - TA class hanya meng-cast list dan memanggil Service (`<Name>Service`).
 - Service membandingkan nilai lama vs baru di awal supaya logic hanya jalan saat relevan dan idempotent.
 - Setiap TA class disertai instruksi metadata record: Object API Name, Apex Class Name, Order, dan Bypass jika ada.

@@ -29,7 +29,7 @@ pertanyaan sekaligus dalam satu tabel**, lalu tunggu jawaban user. Jangan bertan
 1. Kumpulkan file yang direview: dari `@file`/`@folder` yang dilampirkan, atau dari daftar file yang dibuat/diubah
    di chat task ini. Project belum memakai git, jadi jangan menjalankan `git diff`. Jika daftar file tidak jelas, tanyakan.
 2. Cek setiap file terhadap `docs/review-checklist.md` dan `docs/coding-standards.md`, terutama:
-   - suffix nama variabel per tipe (`Id` bukan `ID`, `Dec`, `Blob`), pola Map `<value>By<key>Map`, boolean `is`/`has`
+   - suffix nama variabel per tipe (`xxxID` untuk Id tunggal, `Dec`, `Blob`), pola Map `<value>By<key>Map`, boolean `is`/`has`
    - Property Assignment Style untuk sObject
    - TA class `TA_[AT|VR|QR]_[ObjectAlias]_[Event]_[Function]` hanya orkestrasi; logic di Service; ada instruksi metadata
    - LWC/VF: business logic di Controller

@@ -27,9 +27,9 @@ Boolean tanpa suffix, cukup prefix `is` / `has`. Konstanta `UPPER_SNAKE_CASE`. C
 | Date | `xxxDate` | `startDate` |
 | DateTime | `xxxDateTm` | `createdDateTm` |
 | Time | `xxxTime` | `reminderTime` |
-| Id | `xxxId` | `sampleRequestId` |
+| ID | `xxxID` | `sampleRequestID` |
 
-`Id` ditulis `Id`, bukan `ID`.
+Variabel Id tunggal memakai suffix `ID` (mis. `accountID`), mengikuti Saasten Naming Conventions. Di dalam nama collection tetap `Id`: `ownerIdSet`, `accountByIdMap`.
 
 Collection hanya memakai suffix collection: `nameList`, bukan `nameStrList`. `Set<Id> sampleRequestIdSet` tetap memakai
 `Id` karena itu bagian nama. Map memakai pola `<value>By<key>Map`.
@@ -95,7 +95,7 @@ Nama class: `TA_[Initial]_[ObjectAlias]_[Event]_[Function]`.
 Setiap TA class disertai instruksi metadata record: Object API Name, Apex Class Name, Order, dan Bypass jika ada.
 
 ```apex
-public with sharing class TA_AT_Oppty_BU_SyncCloseDate implements TriggerAction.BeforeUpdate {
+public with sharing class TA_AT_Opp_BU_SyncCloseDate implements TriggerAction.BeforeUpdate {
     public void beforeUpdate(List<SObject> triggerNew, List<SObject> triggerOld) {
         List<Opportunity> opportunityList = (List<Opportunity>) triggerNew;
         Map<Id, Opportunity> oldOpportunityByIdMap = new Map<Id, Opportunity>((List<Opportunity>) triggerOld);

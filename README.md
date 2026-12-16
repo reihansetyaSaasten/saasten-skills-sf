@@ -3,7 +3,7 @@
 Kumpulan Agent Skills dan Rules Saasten untuk development Salesforce di **Cursor** dan **Claude Code**.
 (Untuk Claude app, skill disimpan langsung di akun Claude, bukan dari repo ini.) Bagian dari dokumen **AI Governance and Playbook Developer**.
 
-Versi: 0.7.1 (draft) · Pemilik: [isi, mis. CoE / Tech Lead Salesforce]
+Versi: 0.8.0 (draft) · Pemilik: [isi, mis. CoE / Tech Lead Salesforce]
 
 ## Daftar skill
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.8.0 · 2026-12-16
+- Penamaan diselaraskan dengan dokumen Saasten Salesforce Naming Conventions (Edition 2025):
+  - Variabel Id tunggal `xxxID` (collection tetap `ownerIdSet`, `accountByIdMap`)
+  - Alias Opportunity `Opp` (contoh `TA_AT_Opp_BU_SyncCloseDate`)
+  - Visualforce `<Name>Page`
+  - Batch `Batch_<Name>`, Schedulable `Schedule_<Name>`, Queueable `Queue_<Name>`
+  - Integrasi `REST_<Name>_Callout` / `REST_<Name>_CallIn` (SOAP: `SOAP_`)
+  - Flow: tambah Screen `<Object>_SCR_<Function>` dan Autolaunched `AL_<Function>`
+- Tetap standar tim: Boolean prefix `is`/`has`, Email Template `ET_[Object]_[Action]`, `lwc_` / `aura_`
+
 ## 0.7.1 · 2026-12-15
 - `saasten-cursor-prompt`: pertanyaan "perbandingan Manual vs AI" dihapus (aturan tanpa solusi hanya berlaku bila user menyebut assessment); org kerja dicek sendiri lewat `sf config get target-org` dan TAF dideteksi dari kode, tidak ditanyakan; jenis task mengikuti 11 jenis katalog C5; acceptance criteria diusulkan otomatis bila belum ada
 

@@ -101,7 +101,7 @@ TEST OVERRIDE:
 CODING STANDARDS, bila repo belum punya rules:
 ```
 CODING STANDARDS:
-- Suffix variabel per tipe (Obj, Rec, List, Map, Set, Str, Int, Dec, Dbl, Blob, Bs64, Date, DateTm, Time, Id); boolean is/has; Map <value>By<key>Map
+- Suffix variabel per tipe (Obj, Rec, List, Map, Set, Str, Int, Dec, Dbl, Blob, Bs64, Date, DateTm, Time, ID); boolean is/has; Map <value>By<key>Map
 - Property Assignment Style untuk semua sObject; inline constructor tidak dipakai
 - with sharing; SOQL statis; tanpa SOQL/DML di loop; cek null/empty sebelum DML
 - TA tipis, logic di Service; LWC/VF logic di Controller
@@ -130,6 +130,6 @@ isi khusus masuk ke prompt hasil. Sama dengan katalog C5 di dokumen "AI Governan
 | Bug fix | Error/log tersedia, bisa direproduce, file yang boleh diubah, test regresi | Root cause dengan bukti sebelum mengubah apa pun; perubahan minimal; test regresi |
 | Review kode lama | Mode (review saja / review lalu perbaiki), fokus review | Arahkan ke `/saasten-apex-standards`; tabel Severity / baris / masalah / usulan |
 | OmniStudio | Runtime, komponen, endpoint dan autentikasi, perilaku saat gagal | Minta SPESIFIKASI, bukan JSON/metadata (rujuk `saasten-omnistudio-spec`) |
-| Batch / Schedulable | Volume data, batch size, record gagal, jadwal | `Database.getQueryLocator` dengan SOQL statis, logic di Service, DML parsial + catat error; nama usulan `[Name]Batch` / `[Name]Scheduler` |
-| Integrasi callout REST | Sinkron/asinkron, Named Credential, perilaku saat gagal/timeout, contoh JSON | `callout:[NamaNC]`, timeout, wrapper class, status non-2xx ditangani, `HttpCalloutMock` sukses dan gagal, tanpa callout setelah DML |
-| Desain Flow | Before/after-save, entry criteria, automation lain di object, fault path | Minta desain logic (nama `<Object>_TRG_<Event>_<Function>`), element berurutan, fault path; jangan minta agen mengedit XML Flow |
+| Batch / Schedulable | Volume data, batch size, record gagal, jadwal | `Database.getQueryLocator` dengan SOQL statis, logic di Service, DML parsial + catat error; nama `Batch_<Name>` / `Schedule_<Name>` (async lain `Queue_<Name>`) |
+| Integrasi callout REST | Sinkron/asinkron, Named Credential, perilaku saat gagal/timeout, contoh JSON | class `REST_<Name>_Callout` (logic bisnis tetap di Service), `callout:[NamaNC]`, timeout, wrapper class, status non-2xx ditangani, `HttpCalloutMock` sukses dan gagal, tanpa callout setelah DML |
+| Desain Flow | Before/after-save, entry criteria, automation lain di object, fault path | Minta desain logic (nama `<Object>_TRG_<Event>_<Function>`, `<Object>_SCH_<Function>`, `<Object>_SCR_<Function>`, atau `AL_<Function>`), element berurutan, fault path; jangan minta agen mengedit XML Flow |

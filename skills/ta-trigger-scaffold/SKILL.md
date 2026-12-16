@@ -20,7 +20,7 @@ pertanyaan sekaligus dalam satu tabel**, lalu tunggu jawaban user. Jangan bertan
 - Jika semua input wajib sudah jelas, lewati tabel dan langsung tulis ringkasan pemahaman.
 
 **Input wajib skill ini:**
-- Object dan ObjectAlias (mis. `Opportunity` / `Oppty`)
+- Object dan ObjectAlias (mis. `Opportunity` / `Opp`; alias mengikuti tabel Object Alias di Saasten Naming Conventions)
 - Initial (`AT`, `VR`, `QR`) dan Event (`BI`, `BU`, `BD`, `AI`, `AU`)
 - Nama Function (PascalCase) dan kondisi pemicu (field apa berubah dari apa ke apa)
 - Efek yang diharapkan (record/field yang diubah) dan kasus yang harus dilewati
