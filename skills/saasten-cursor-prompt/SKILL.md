@@ -42,7 +42,7 @@ pertanyaan sekaligus dalam satu tabel**, lalu tunggu jawaban user. Jangan bertan
 ## Aturan utama
 
 - Output adalah **prompt**, bukan kode solusi. Jangan menyertakan implementasi, temuan bug spesifik, atau solusi manual kecuali user memintanya.
-- Jika user menyebut prompt ini untuk perbandingan Manual vs AI (assessment), prompt sama sekali tidak boleh memuat solusi atau temuan dari versi manual.
+- Jangan menanyakan atau menyebut apakah prompt ini untuk perbandingan Manual vs AI. Aturan berikut hanya berlaku bila user sendiri menyebutnya: prompt untuk perbandingan Manual vs AI (assessment) sama sekali tidak boleh memuat solusi atau temuan dari versi manual.
 - Standar kode tidak ditulis panjang di prompt bila repo sudah punya CLAUDE.md / `.cursor/rules`. Cukup "Ikuti CLAUDE.md". Jika user bilang repo belum punya rules, tambahkan blok CODING STANDARDS ringkas dari `saasten-apex-standards`.
 - Jangan memasukkan data klien asli, PII, credential, atau URL login ke prompt. Pakai placeholder atau data dummy berprefix.
 - Agen hanya boleh bekerja di org dev/sandbox. Selalu tulis alias org kerja dan larangan deploy ke org lain.

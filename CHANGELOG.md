@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.1 · 2026-12-21
+- `saasten-cursor-prompt`: tidak lagi menanyakan atau menyebut "perbandingan Manual vs AI" di klarifikasi
+
 ## 0.8.0 · 2026-12-16
 - Penamaan diselaraskan dengan dokumen Saasten Salesforce Naming Conventions (Edition 2025):
   - Variabel Id tunggal `xxxID` (collection tetap `ownerIdSet`, `accountByIdMap`)
