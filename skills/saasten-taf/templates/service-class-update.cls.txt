@@ -1,0 +1,30 @@
+/**
+ * @description {{Short description in English}}. Called by TA_{{Initial}}_{{ObjectAlias}}_{{Event}}_{{Function}}.
+ */
+public with sharing class {{Function}}Service {
+    public static void execute(List<{{Object}}> {{objectVar}}List, Map<Id, {{Object}}> old{{ObjectName}}ByIdMap) {
+        if ({{objectVar}}List == null || {{objectVar}}List.isEmpty() || old{{ObjectName}}ByIdMap == null) {
+            return;
+        }
+
+        List<{{Object}}> targetList = new List<{{Object}}>();
+        for ({{Object}} {{objectVar}}Rec : {{objectVar}}List) {
+            {{Object}} old{{ObjectName}}Rec = old{{ObjectName}}ByIdMap.get({{objectVar}}Rec.Id);
+            if (old{{ObjectName}}Rec == null || !isRelevantChange({{objectVar}}Rec, old{{ObjectName}}Rec)) {
+                continue;
+            }
+            targetList.add({{objectVar}}Rec);
+        }
+
+        if (targetList.isEmpty()) {
+            return;
+        }
+
+        // TODO BU: assign fields directly on targetList records, no DML on the same records
+        // TODO AU: static SOQL outside the loop, build related records with property assignment, single DML at the end
+    }
+
+    private static Boolean isRelevantChange({{Object}} newRec, {{Object}} oldRec) {
+        return newRec.{{TriggerField}} != oldRec.{{TriggerField}} && newRec.{{TriggerField}} == {{matchingValue}};
+    }
+}

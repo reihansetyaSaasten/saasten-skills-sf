@@ -1,0 +1,29 @@
+/**
+ * @description {{Short description in English}}. Called by TA_{{Initial}}_{{ObjectAlias}}_{{Event}}_{{Function}}.
+ */
+public with sharing class {{Function}}Service {
+    public static void execute(List<{{Object}}> old{{ObjectName}}List) {
+        if (old{{ObjectName}}List == null || old{{ObjectName}}List.isEmpty()) {
+            return;
+        }
+
+        List<{{Object}}> targetList = new List<{{Object}}>();
+        for ({{Object}} old{{ObjectName}}Rec : old{{ObjectName}}List) {
+            if (!isRelevantRecord(old{{ObjectName}}Rec)) {
+                continue;
+            }
+            targetList.add(old{{ObjectName}}Rec);
+        }
+
+        if (targetList.isEmpty()) {
+            return;
+        }
+
+        // TODO VR: call addError('Message in English') on each targetList record to block the delete
+        // TODO AT: static SOQL outside the loop, single DML on related records at the end
+    }
+
+    private static Boolean isRelevantRecord({{Object}} oldRec) {
+        return oldRec.{{TriggerField}} == {{matchingValue}};
+    }
+}

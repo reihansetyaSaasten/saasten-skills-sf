@@ -1,0 +1,76 @@
+@IsTest
+private class {{Function}}ServiceTest {
+    private static final String TEST_PREFIX = '{{TEST_PREFIX}}';
+    private static final Integer BULK_SIZE = 200;
+
+    @TestSetup
+    static void setupData() {
+        insert build{{ObjectName}}List(BULK_SIZE, {{initialValue}});
+    }
+
+    @IsTest
+    static void shouldProcessWhenConditionMet() {
+        List<{{Object}}> {{objectVar}}List = [SELECT Id, {{TriggerField}}, {{ResultField}} FROM {{Object}} WHERE Name LIKE :(TEST_PREFIX + '%') LIMIT 1];
+        for ({{Object}} {{objectVar}}Rec : {{objectVar}}List) {
+            {{objectVar}}Rec.{{TriggerField}} = {{matchingValue}};
+        }
+
+        Test.startTest();
+        update {{objectVar}}List;
+        Test.stopTest();
+
+        List<{{Object}}> resultList = [SELECT Id, {{ResultField}} FROM {{Object}} WHERE Id IN :{{objectVar}}List];
+        Assert.areEqual(1, resultList.size(), 'All updated records should be returned');
+        for ({{Object}} resultRec : resultList) {
+            Assert.areEqual({{expectedValue}}, resultRec.{{ResultField}}, 'Result field should be set when the condition is met');
+        }
+    }
+
+    @IsTest
+    static void shouldSkipWhenConditionNotMet() {
+        List<{{Object}}> {{objectVar}}List = [SELECT Id, {{TriggerField}}, {{ResultField}} FROM {{Object}} WHERE Name LIKE :(TEST_PREFIX + '%') LIMIT 1];
+        for ({{Object}} {{objectVar}}Rec : {{objectVar}}List) {
+            {{objectVar}}Rec.{{TriggerField}} = {{nonMatchingValue}};
+        }
+
+        Test.startTest();
+        update {{objectVar}}List;
+        Test.stopTest();
+
+        List<{{Object}}> resultList = [SELECT Id, {{ResultField}} FROM {{Object}} WHERE Id IN :{{objectVar}}List];
+        Assert.areEqual(1, resultList.size(), 'All updated records should be returned');
+        for ({{Object}} resultRec : resultList) {
+            Assert.areEqual({{unchangedValue}}, resultRec.{{ResultField}}, 'Result field should not change when the condition is not met');
+        }
+    }
+
+    @IsTest
+    static void shouldHandleBulkRecords() {
+        List<{{Object}}> {{objectVar}}List = [SELECT Id, {{TriggerField}}, {{ResultField}} FROM {{Object}} WHERE Name LIKE :(TEST_PREFIX + '%')];
+        for ({{Object}} {{objectVar}}Rec : {{objectVar}}List) {
+            {{objectVar}}Rec.{{TriggerField}} = {{matchingValue}};
+        }
+
+        Test.startTest();
+        update {{objectVar}}List;
+        Test.stopTest();
+
+        List<{{Object}}> resultList = [SELECT Id, {{ResultField}} FROM {{Object}} WHERE Id IN :{{objectVar}}List];
+        Assert.areEqual(BULK_SIZE, resultList.size(), 'All updated records should be returned');
+        for ({{Object}} resultRec : resultList) {
+            Assert.areEqual({{expectedValue}}, resultRec.{{ResultField}}, 'Result field should be set when the condition is met');
+        }
+    }
+
+    private static List<{{Object}}> build{{ObjectName}}List(Integer recordCountInt, {{TriggerFieldType}} triggerValue) {
+        List<{{Object}}> {{objectVar}}List = new List<{{Object}}>();
+        for (Integer i = 0; i < recordCountInt; i++) {
+            {{Object}} {{objectVar}}Rec = new {{Object}}();
+            {{objectVar}}Rec.Name = TEST_PREFIX + i;
+            {{objectVar}}Rec.{{TriggerField}} = triggerValue;
+            // Set the other required fields here
+            {{objectVar}}List.add({{objectVar}}Rec);
+        }
+        return {{objectVar}}List;
+    }
+}

@@ -54,6 +54,11 @@ pertanyaan sekaligus dalam satu tabel**, lalu tunggu jawaban user. Jangan bertan
 2. Pilih varian (di bawah) sesuai jenis pekerjaan.
 3. Tulis prompt dalam satu code block. Label blok dalam bahasa Inggris; isi mengikuti bahasa user.
 4. Di bawah code block, beri maksimal 3 catatan pendek: apa yang perlu dicek dari hasil agen, dan file yang sebaiknya disembunyikan dengan `.cursorignore` bila ada versi manual.
+5. Jika skill ini dijalankan di Cursor atau Claude Code dan file project bisa dibaca, tutup dengan tawaran: "Balas `plan`
+   untuk langsung membuat rencana di chat ini, atau salin prompt ke chat baru."
+   - Jika user membalas `plan`: pakai prompt tadi sebagai task, baca file dan automation terkait, lalu tulis rencana
+     bernomor. **Jangan menulis atau mengubah file sebelum rencana disetujui.**
+   - Di Claude app, atau bila file project tidak bisa dibaca, lewati tawaran ini.
 
 ## Template dasar
 
@@ -118,18 +123,19 @@ FIXTURE:
 ## Varian per jenis pekerjaan
 
 Tentukan jenis task dari permintaan user. Pertanyaan klarifikasi di langkah 0 diambil dari kolom "Tanya bila belum jelas";
-isi khusus masuk ke prompt hasil. Sama dengan katalog C5 di dokumen "AI Governance and Playbook Developer".
+isi khusus masuk ke prompt hasil. Jenis task mengikuti katalog C5 di dokumen "AI Governance and Playbook Developer".
+Skill di kolom "Isi khusus" hanya disebut di prompt bila terpasang di project.
 
 | Jenis task | Tanya bila belum jelas | Isi khusus di prompt |
 | --- | --- | --- |
-| Trigger Action | Event (BI/BU/BD/AI/AU), kapan berjalan, pengecualian, automation lain di object | TA tipis + `[Name]Service`, idempotent, bulk 200, instruksi record metadata TAF (Object, Context, Order, Bypass) |
+| Trigger Action | Event (BI/BU/BD/AI/AU), kapan berjalan, pengecualian, automation lain di object | TA tipis + `[Name]Service`, idempotent, bulk 200, instruksi record metadata TAF (Object, Context, Order, Bypass); kerangka dari `/saasten-taf` |
 | Service class | Pemanggil (TA, Batch, Remote Action; bukan LWC), input/output method, perilaku saat gagal, sharing | Signature method, SOQL statis di luar loop, null/empty check sebelum DML |
 | Controller (LWC/VF) | Baca atau ubah data (cacheable), bentuk data ke UI, error ke UI, batas data | `@AuraEnabled`, `with sharing`, logic bisnis LWC/VF di Controller (tidak dipecah ke Service), `AuraHandledException`, LIMIT |
-| LWC | Lokasi komponen, read-only/edit, user tanpa akses field, ada logic bisnis (di Controller) | Folder `lwc_[Name]`, target `js-meta.xml`, state loading/kosong/error, refresh setelah simpan, Custom Label, Jest test render/error, Controller sesuai baris di atas |
+| LWC | Lokasi komponen, read-only/edit, user tanpa akses field, ada logic bisnis (di Controller) | Folder `lwc_[Name]`, target `js-meta.xml`, state loading/kosong/error, refresh setelah simpan, Custom Label, Jest test render/error, Controller sesuai baris di atas; ikuti `/saasten-lwc` |
 | Test class | Tambah atau tulis ulang, sumber data test, callout/async, target coverage | Jangan ubah class yang dites; positif, negatif, bulk 200; `Assert.*`; tanpa `SeeAllData` |
-| Bug fix | Error/log tersedia, bisa direproduce, file yang boleh diubah, test regresi | Root cause dengan bukti sebelum mengubah apa pun; perubahan minimal; test regresi |
-| Review kode lama | Mode (review saja / review lalu perbaiki), fokus review | Arahkan ke `/saasten-apex-standards`; tabel Severity / baris / masalah / usulan |
+| Bug fix | Error/log tersedia, bisa direproduce, file yang boleh diubah, test regresi | Root cause dengan bukti sebelum mengubah apa pun; perubahan minimal; test regresi; ikuti `/saasten-debug` |
+| Review kode lama | Mode (review saja / review lalu perbaiki), fokus review | Arahkan ke `/apex-review`; tabel Severity / baris / masalah / usulan |
 | OmniStudio | Runtime, komponen, endpoint dan autentikasi, perilaku saat gagal | Minta SPESIFIKASI, bukan JSON/metadata (rujuk `saasten-omnistudio-spec`) |
 | Batch / Schedulable | Volume data, batch size, record gagal, jadwal | `Database.getQueryLocator` dengan SOQL statis, logic di Service, DML parsial + catat error; nama `Batch_<Name>` / `Schedule_<Name>` (async lain `Queue_<Name>`) |
 | Integrasi callout REST | Sinkron/asinkron, Named Credential, perilaku saat gagal/timeout, contoh JSON | class `REST_<Name>_Callout` (logic bisnis tetap di Service), `callout:[NamaNC]`, timeout, wrapper class, status non-2xx ditangani, `HttpCalloutMock` sukses dan gagal, tanpa callout setelah DML |
-| Desain Flow | Before/after-save, entry criteria, automation lain di object, fault path | Minta desain logic (nama `<Object>_TRG_<Event>_<Function>`, `<Object>_SCH_<Function>`, `<Object>_SCR_<Function>`, atau `AL_<Function>`), element berurutan, fault path; jangan minta agen mengedit XML Flow |
+| Desain Flow | Before/after-save, entry criteria, automation lain di object, fault path | Minta desain logic (nama `<Object>_TRG_<Event>_<Function>`, `<Object>_SCH_<Function>`, `<Object>_SCR_<Function>`, atau `AL_<Function>`), element berurutan, fault path; jangan minta agen mengedit XML Flow; ikuti `/saasten-flow` |

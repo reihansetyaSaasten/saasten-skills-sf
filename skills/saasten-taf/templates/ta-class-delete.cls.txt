@@ -1,0 +1,10 @@
+/**
+ * @description Trigger Action for {{Object}} ({{Event}}). Orchestration only; business logic lives in
+ *              {{Function}}Service. Registered through a Trigger Action custom metadata record.
+ */
+public with sharing class TA_{{Initial}}_{{ObjectAlias}}_{{Event}}_{{Function}} implements TriggerAction.{{Interface}} {
+    public void {{triggerMethod}}(List<SObject> triggerOld) {
+        List<{{Object}}> old{{ObjectName}}List = (List<{{Object}}>) triggerOld;
+        {{Function}}Service.execute(old{{ObjectName}}List);
+    }
+}

@@ -1,13 +1,16 @@
 ---
 name: saasten-apex-standards
-description: Standar Apex Saasten - penamaan suffix, Property Assignment Style, hard rules, Trigger Action Framework (TA tipis, logic di Service), test class. Pakai saat menulis atau mereview Apex, trigger, service, controller, atau test class.
+description: Standar Apex Saasten - penamaan suffix, Property Assignment Style, hard rules, Trigger Action Framework (TA tipis, logic di Service), test class. Pakai saat menulis atau mengubah Apex, trigger, service, controller, atau test class.
 ---
 
 # Saasten Apex Standards
 
-Dipakai untuk dua mode:
-- **Tulis**: membuat atau mengubah Apex class, TA class, Service, Controller (LWC/VF), Remote Action OmniStudio, atau test class.
-- **Review**: menilai kode Apex yang ditempel, diunggah, atau ada di repo.
+Dipakai saat membuat atau mengubah Apex class, TA class, Service, Controller (LWC/VF), Remote Action OmniStudio, atau
+test class.
+
+Untuk **review** kode, pakai skill `apex-review`. Jika skill itu tidak terpasang, nilai kode terhadap aturan di bawah dan
+laporkan dalam tabel: Severity (Critical/High/Medium/Low) | baris | masalah | bukti | usulan. Jangan menulis ulang kode
+kecuali diminta.
 
 Sumber resmi: dokumen "AI Governance and Playbook Developer" Bagian B4 dan rule `apex-standards`. Jika project punya aturan
 berbeda yang tertulis, ikuti aturan project dan sebutkan perbedaannya.
@@ -27,7 +30,6 @@ pertanyaan sekaligus dalam satu tabel**, lalu tunggu jawaban user. Jangan bertan
 - Jika semua input wajib sudah jelas, lewati tabel dan langsung tulis ringkasan pemahaman.
 
 **Input wajib skill ini:**
-- Mode: tulis atau review
 - Tujuan bisnis dan perilaku yang diharapkan (termasuk kasus negatif)
 - Objek, event (BI/BU/BD/AI/AU), dan kondisi pemicu
 - Field atau record lain yang diubah sebagai efek
@@ -89,6 +91,24 @@ method. Semua sObject dibuat dengan Property Assignment Style.
 Rekomendasi (tidak wajib): `WITH USER_MODE` pada SOQL dan `as user` pada DML bila konteks user perlu ditegakkan;
 ApexDoc `@description` di class dan method public.
 
+### Access mode dan versi API
+
+Cek `apiVersion` di `.cls-meta.xml` sebelum menulis atau mereview SOQL dan DML. Perilaku default Salesforce berbeda:
+
+| Kondisi | API 66 ke bawah | API 67 ke atas |
+| --- | --- | --- |
+| SOQL dan DML tanpa keterangan | System mode | User mode: permission object, field, dan sharing user berlaku |
+| Class tanpa keyword sharing | Tergantung pemanggil | `with sharing` |
+| `WITH SECURITY_ENFORCED` | Bisa, tetapi jangan dipakai di kode baru | Tidak bisa dipakai lagi; ganti `WITH USER_MODE` |
+
+Usulan cara kerja (belum menjadi standar resmi Saasten):
+- Tulis access mode secara eksplisit bila hasilnya penting: `WITH USER_MODE` / `as user`, atau `WITH SYSTEM_MODE` /
+  `as system`.
+- Automation yang harus mengubah field yang tidak bisa diakses user memakai system mode, dengan alasan di ApexDoc.
+  Class tetap `with sharing`.
+- Menaikkan `apiVersion` class lama ke 67 dianggap perubahan perilaku: jalankan test dengan user non-admin
+  (`System.runAs`), bukan hanya compile.
+
 ## 4. Trigger Action Framework
 
 - Trigger hanya dispatcher: `new MetadataTriggerHandler().run();`
@@ -108,7 +128,36 @@ ApexDoc `@description` di class dan method public.
 - Data lewat `@TestSetup` / test data builder, nama record diawali prefix test project (default `SAAS-TEST-`);
   tanpa `SeeAllData=true`, tanpa ID hardcode.
 
-## Mode Tulis: langkah
+## 6. Penamaan metadata
+
+Sama dengan rule `metadata-naming`.
+
+| Tipe | Pattern | Contoh |
+| --- | --- | --- |
+| Screen Flow | `<Object>_SCR_<Function>` | `Opp_SCR_UploadBADoc` |
+| Record-Triggered Flow | `<Object>_TRG_<Event>_<Function>` | `Opp_TRG_AU_SendEmailWenClosed` |
+| Schedule-Triggered Flow | `<Object>_SCH_<Function>` | `Contact_SCH_SendBirthdayEmails` |
+| Autolaunched Flow | `AL_<Function>` | `AL_OwnerRecordIsChanged` |
+| LWC | `lwc_<Name>` | `lwc_OpportunityList` |
+| Aura | `aura_<Name>` | `aura_CaseConsole` |
+| Apex Controller (VF/LWC) | `<Name>Controller` | `OpportunityListController` |
+| Apex Service (Flow/Apex) | `<Name>Service` | `CloseDateSyncService` |
+| Batch Apex | `Batch_<Name>` | `Batch_SyncOrderStatus` |
+| Schedulable Apex | `Schedule_<Name>` | `Schedule_SyncOrderStatus` |
+| Queueable Apex | `Queue_<Name>` | `Queue_SendOrderToSap` |
+| Integrasi REST / SOAP | `REST_<Name>_Callout` / `REST_<Name>_CallIn` (SOAP: `SOAP_`) | `REST_SAP_Callout`, `REST_BAP_CallIn` |
+| Visualforce | `<Name>Page` | `ProfitabilitySimulationPage` |
+| Email Template | `ET_[Object]_[Action]` | `ET_Quote_Approved` |
+
+Acuan utama: dokumen Saasten Salesforce Naming Conventions (Edition 2025). LWC/Aura dan Email Template `ET_` adalah
+standar tim. `<Object>` pada nama Flow memakai alias object (mis. `Opp`).
+
+Kode `<Event>` pada Flow mengikuti kode event Trigger Action: `BI`, `BU`, `BD`, `AI`, `AU`.
+
+Automation record-triggered hanya Flow atau Apex Trigger Action. Penamaan keduanya tidak saling tumpang tindih, dan
+satu perubahan field yang sama tidak diotomasi di Flow dan Trigger Action sekaligus.
+
+## Langkah
 
 1. Jalankan langkah 0 (klarifikasi) sampai input wajib lengkap.
 2. Tulis kode lengkap sesuai aturan di atas: TA class tipis + Service, atau Controller untuk LWC/VF, plus test class.
@@ -121,17 +170,8 @@ ApexDoc `@description` di class dan method public.
 - [ ] Bulk-safe, tidak ada SOQL/DML di loop, aman 200 record
 - [ ] SOQL statis saja, tanpa `Database.query()`
 - [ ] Suffix nama, pola Map, dan property assignment sesuai standar
-- [ ] `with sharing` (atau alasan tertulis)
+- [ ] `with sharing` (atau alasan tertulis); access mode sesuai versi API
 - [ ] Cek null dan empty sebelum DML dan akses field
 - [ ] Komentar dan error message dalam Bahasa Inggris
 - [ ] TA tipis, logic di Service; LWC/VF logic di Controller
 - [ ] Test class dengan assertion untuk positif, negatif, bulk
-
-## Mode Review: format laporan
-
-| Severity | Baris / bagian | Masalah | Usulan |
-| --- | --- | --- | --- |
-
-Severity: Critical (kebocoran data, celah keamanan, kehilangan data), High (bug fungsional, kena limit di volume
-nyata), Medium (standar tidak dipenuhi, test kurang), Low (gaya). Temuan yang belum pasti ditulis "perlu dicek" dengan
-cara memverifikasinya. Jangan menulis ulang kode kecuali diminta.

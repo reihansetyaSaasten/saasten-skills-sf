@@ -1,0 +1,64 @@
+@IsTest
+private class {{Function}}ServiceTest {
+    private static final String TEST_PREFIX = '{{TEST_PREFIX}}';
+    private static final Integer BULK_SIZE = 200;
+
+    // Written for VR (delete is blocked). For AT, assert the related records changed by the service instead.
+
+    @IsTest
+    static void shouldBlockDeleteWhenConditionMet() {
+        List<{{Object}}> {{objectVar}}List = build{{ObjectName}}List(1, {{matchingValue}});
+        insert {{objectVar}}List;
+
+        Test.startTest();
+        List<Database.DeleteResult> deleteResultList = Database.delete({{objectVar}}List, false);
+        Test.stopTest();
+
+        Assert.areEqual(1, deleteResultList.size(), 'Every record should return a delete result');
+        for (Database.DeleteResult deleteResultObj : deleteResultList) {
+            Assert.isFalse(deleteResultObj.isSuccess(), 'Delete should be blocked when the condition is met');
+        }
+    }
+
+    @IsTest
+    static void shouldAllowDeleteWhenConditionNotMet() {
+        List<{{Object}}> {{objectVar}}List = build{{ObjectName}}List(1, {{nonMatchingValue}});
+        insert {{objectVar}}List;
+
+        Test.startTest();
+        List<Database.DeleteResult> deleteResultList = Database.delete({{objectVar}}List, false);
+        Test.stopTest();
+
+        Assert.areEqual(1, deleteResultList.size(), 'Every record should return a delete result');
+        for (Database.DeleteResult deleteResultObj : deleteResultList) {
+            Assert.isTrue(deleteResultObj.isSuccess(), 'Delete should succeed when the condition is not met');
+        }
+    }
+
+    @IsTest
+    static void shouldHandleBulkRecords() {
+        List<{{Object}}> {{objectVar}}List = build{{ObjectName}}List(BULK_SIZE, {{matchingValue}});
+        insert {{objectVar}}List;
+
+        Test.startTest();
+        List<Database.DeleteResult> deleteResultList = Database.delete({{objectVar}}List, false);
+        Test.stopTest();
+
+        Assert.areEqual(BULK_SIZE, deleteResultList.size(), 'Every record should return a delete result');
+        for (Database.DeleteResult deleteResultObj : deleteResultList) {
+            Assert.isFalse(deleteResultObj.isSuccess(), 'Delete should be blocked when the condition is met');
+        }
+    }
+
+    private static List<{{Object}}> build{{ObjectName}}List(Integer recordCountInt, {{TriggerFieldType}} triggerValue) {
+        List<{{Object}}> {{objectVar}}List = new List<{{Object}}>();
+        for (Integer i = 0; i < recordCountInt; i++) {
+            {{Object}} {{objectVar}}Rec = new {{Object}}();
+            {{objectVar}}Rec.Name = TEST_PREFIX + i;
+            {{objectVar}}Rec.{{TriggerField}} = triggerValue;
+            // Set the other required fields here
+            {{objectVar}}List.add({{objectVar}}Rec);
+        }
+        return {{objectVar}}List;
+    }
+}

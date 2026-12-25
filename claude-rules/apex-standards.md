@@ -66,6 +66,24 @@ method. Semua sObject dibuat dengan Property Assignment Style.
 
 Rekomendasi (tidak wajib): `WITH USER_MODE` pada SOQL dan `as user` pada DML bila konteks user perlu ditegakkan.
 
+# Access mode dan versi API
+
+Cek `apiVersion` di `.cls-meta.xml` sebelum menulis atau mereview SOQL dan DML. Perilaku default Salesforce berbeda:
+
+| Kondisi | API 66 ke bawah | API 67 ke atas |
+| --- | --- | --- |
+| SOQL dan DML tanpa keterangan | System mode | User mode: permission object, field, dan sharing user berlaku |
+| Class tanpa keyword sharing | Tergantung pemanggil | `with sharing` |
+| `WITH SECURITY_ENFORCED` | Bisa, tetapi jangan dipakai di kode baru | Tidak bisa dipakai lagi; ganti `WITH USER_MODE` |
+
+Usulan cara kerja (belum menjadi standar resmi Saasten):
+- Tulis access mode secara eksplisit bila hasilnya penting: `WITH USER_MODE` / `as user`, atau `WITH SYSTEM_MODE` /
+  `as system`.
+- Automation yang harus mengubah field yang tidak bisa diakses user memakai system mode, dengan alasan di ApexDoc.
+  Class tetap `with sharing`.
+- Menaikkan `apiVersion` class lama ke 67 dianggap perubahan perilaku: jalankan test dengan user non-admin
+  (`System.runAs`), bukan hanya compile.
+
 # Trigger Action Framework
 
 Trigger hanya dispatcher. Tanpa logic.

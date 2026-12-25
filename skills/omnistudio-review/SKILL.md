@@ -5,7 +5,8 @@ description: Review OmniScript, Integration Procedure, Data Mapper (DataRaptor),
 
 # Review OmniStudio
 
-Runtime project ada di `docs/project-profile.md` (standard runtime atau managed package).
+Runtime project (standard runtime atau managed package) biasanya tertulis di `docs/project-profile.md`. Jika file itu tidak
+ada, tentukan dari bentuk filenya atau tanyakan.
 
 ## 0. Klarifikasi dulu (wajib)
 
@@ -28,20 +29,43 @@ pertanyaan sekaligus dalam satu tabel**, lalu tunggu jawaban user. Jangan bertan
 
 ## Langkah
 
-1. Tentukan komponen yang direview dari nama yang diberikan user atau file yang dilampirkan:
+1. Tentukan komponen yang direview, dengan urutan:
+   - nama komponen atau file yang diberikan user
    - Standard runtime: file di `force-app/**/omni*` hasil retrieve
    - Managed package: datapack di `vlocity/` hasil `packExport`
-   Project belum memakai git, jadi jangan menjalankan `git diff`.
-2. Untuk setiap komponen, cek terhadap `docs/omnistudio-standards.md`:
-   - penamaan Type/SubType/Language, nama IP dan Data Mapper sesuai pola
-   - versi aktif yang benar dan tidak ada dua versi aktif yang tidak sengaja
-   - Integration Procedure: setiap HTTP/Remote Action punya penanganan error dan timeout;
-     response dibentuk dengan Response Action, bukan mengembalikan seluruh data
-   - Data Mapper: filter memakai input, tidak ada Extract tanpa filter; field yang di-load
-     sesuai FLS user yang menjalankan
-   - OmniScript: Remote Action / IP yang dipanggil ada dan namanya cocok; tidak ada data sensitif
-     di Set Values atau di log
-   - Dependency: Apex class (Remote Action / Open Interface) dan LWC kustom ikut dalam deploy
+   - jika folder project memakai git (`git rev-parse --is-inside-work-tree` berhasil), file OmniStudio di `git diff`
+2. Cek setiap komponen terhadap checklist di bawah. Jika project punya `docs/omnistudio-standards.md`, baca juga. Bila
+   berbeda, aturan project yang dipakai dan perbedaannya disebutkan.
 3. Buat daftar dependency antar komponen (OmniScript → IP → Data Mapper / Apex) dalam tabel.
-4. Laporkan dalam tabel: Severity | komponen | masalah | usulan.
+4. Laporkan dalam tabel: Severity (Critical/High/Medium/Low) | komponen | masalah | bukti | usulan. Arti severity sama
+   dengan skill `apex-review`. Temuan yang belum pasti ditulis "perlu dicek" beserta cara memverifikasinya.
 5. Jangan mengubah JSON atau metadata OmniStudio secara langsung. Usulkan perubahannya untuk dibuat di designer.
+
+## Checklist
+
+**Penamaan** (status di Saasten: Usulan; detail di `saasten-omnistudio-spec`)
+- [ ] OmniScript: Type = domain, SubType = aksi, Language
+- [ ] Integration Procedure `<Domain>_<Aksi>`; Data Mapper `DMExtract` / `DMLoad` / `DMTransform`; FlexCard `<Domain><Isi>Card`
+- [ ] Element: prefix jenis + PascalCase, mis. `HTTP_GetProducts`, `DM_LoadProducts`
+
+**Versi**
+- [ ] Versi aktif benar; tidak ada dua versi aktif yang tidak sengaja
+
+**Integration Procedure**
+- [ ] Setiap HTTP/Remote Action punya penanganan error dan timeout
+- [ ] Response dibentuk dengan Response Action, bukan mengembalikan seluruh data
+- [ ] Endpoint lewat Named Credential, tanpa URL atau credential hardcode
+
+**Data Mapper**
+- [ ] Extract difilter dari input; tidak ada Extract tanpa filter
+- [ ] Load punya upsert key yang jelas
+- [ ] Field yang di-load sesuai FLS user yang menjalankan
+
+**OmniScript dan FlexCard**
+- [ ] Remote Action / IP yang dipanggil ada dan namanya cocok
+- [ ] Logika dan integrasi di Integration Procedure, bukan di OmniScript
+- [ ] Tidak ada data sensitif di Set Values, log, atau contoh data
+
+**Dependency**
+- [ ] Apex class (Remote Action / Open Interface), LWC kustom, Named Credential, dan Custom Label ikut dalam deploy
+- [ ] Urutan deploy: Data Mapper, IP, OmniScript, FlexCard, lalu aktivasi

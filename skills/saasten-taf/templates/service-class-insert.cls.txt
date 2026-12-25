@@ -1,0 +1,29 @@
+/**
+ * @description {{Short description in English}}. Called by TA_{{Initial}}_{{ObjectAlias}}_{{Event}}_{{Function}}.
+ */
+public with sharing class {{Function}}Service {
+    public static void execute(List<{{Object}}> {{objectVar}}List) {
+        if ({{objectVar}}List == null || {{objectVar}}List.isEmpty()) {
+            return;
+        }
+
+        List<{{Object}}> targetList = new List<{{Object}}>();
+        for ({{Object}} {{objectVar}}Rec : {{objectVar}}List) {
+            if (!isRelevantRecord({{objectVar}}Rec)) {
+                continue;
+            }
+            targetList.add({{objectVar}}Rec);
+        }
+
+        if (targetList.isEmpty()) {
+            return;
+        }
+
+        // TODO BI: assign fields directly on targetList records, no DML on the same records. Id is still null here
+        // TODO AI: static SOQL outside the loop, build related records with property assignment, single DML at the end
+    }
+
+    private static Boolean isRelevantRecord({{Object}} newRec) {
+        return newRec.{{TriggerField}} == {{matchingValue}};
+    }
+}

@@ -3,18 +3,26 @@
 Kumpulan Agent Skills dan Rules Saasten untuk development Salesforce di **Cursor** dan **Claude Code**.
 (Untuk Claude app, skill disimpan langsung di akun Claude, bukan dari repo ini.) Bagian dari dokumen **AI Governance and Playbook Developer**.
 
-Versi: 0.8.1 (draft) · Pemilik: [isi, mis. CoE / Tech Lead Salesforce]
+Versi: 0.9.0 (draft) · Pemilik: [isi, mis. CoE / Tech Lead Salesforce]
 
 ## Daftar skill
 
+Urutan sesuai alur kerja, dari dokumen kebutuhan sampai siap peer review.
+
 | Skill | Kapan dipakai |
 | --- | --- |
-| `saasten-apex-standards` | Menulis atau mereview Apex, TA class, test class sesuai standar Saasten |
+| `saasten-fsd-analysis` | Menganalisis FSD/BRD: gap, pertanyaan ke BA, opsi solusi, dan pecahan task |
 | `saasten-cursor-prompt` | Menyusun prompt task untuk Cursor / Claude Code (GOAL, ENVIRONMENT, CONSTRAINT, AC, OUTPUT) |
+| `saasten-apex-standards` | Menulis atau mengubah Apex, TA class, dan test class sesuai standar Saasten |
+| `saasten-taf` | Membuat TA class tipis + Service + test class + instruksi metadata Trigger Action |
+| `saasten-lwc` | Membuat atau mengubah LWC, Controller, dan Jest test |
+| `saasten-flow` | Mendesain dan mereview Flow |
 | `saasten-omnistudio-spec` | Membuat spesifikasi OmniScript, Integration Procedure, Data Mapper, FlexCard |
-| `apex-review` | Self-review perubahan Apex/TAF/LWC sebelum peer review dan deploy |
+| `saasten-debug` | Mencari akar masalah error atau debug log, lalu perbaikan minimal dan test regresi |
+| `apex-review` | Review Apex/TAF/LWC: self-review sebelum peer review, atau review kode lama |
 | `omnistudio-review` | Review komponen OmniStudio hasil retrieve/export sebelum deploy |
-| `ta-trigger-scaffold` | Membuat TA class tipis + Service + test class + instruksi metadata Trigger Action |
+
+Bagian bertanda **(Usulan)** di dalam skill belum menjadi standar resmi Saasten dan perlu direview Tech Lead / CoE.
 
 ## Daftar rules
 
@@ -48,6 +56,7 @@ Pasang skill dan rules Saasten dari GitHub ke project ini untuk Claude Code.
 2. Salin setiap folder di skills/ ke .claude/skills/ di root project ini.
 3. Salin setiap file di claude-rules/ ke .claude/rules/ di root project ini.
    Untuk langkah 2 dan 3: timpa yang namanya sama, jangan hapus skill atau rule lain yang sudah ada.
+   Pengecualian: jika ada folder skill lama ta-trigger-scaffold, hapus karena sudah diganti saasten-taf.
 4. Jangan mengubah file lain di project ini.
 5. Tampilkan tabel yang terpasang: jenis (skill/rule), nama, description atau paths dari frontmatter,
    dan versi dari CHANGELOG.md.
@@ -73,6 +82,7 @@ Pasang skill dan rules Saasten dari GitHub ke project ini.
 2. Salin setiap folder di skills/ ke .cursor/skills/ di root project ini.
 3. Salin setiap file di rules/ ke .cursor/rules/ di root project ini.
    Untuk langkah 2 dan 3: timpa yang namanya sama, jangan hapus skill atau rule lain yang sudah ada.
+   Pengecualian: jika ada folder skill lama ta-trigger-scaffold, hapus karena sudah diganti saasten-taf.
 4. Jangan mengubah file lain di project ini.
 5. Tampilkan tabel yang terpasang: jenis (skill/rule), nama, description dari frontmatter,
    dan versi dari CHANGELOG.md.

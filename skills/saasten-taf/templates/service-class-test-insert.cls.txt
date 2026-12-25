@@ -1,0 +1,62 @@
+@IsTest
+private class {{Function}}ServiceTest {
+    private static final String TEST_PREFIX = '{{TEST_PREFIX}}';
+    private static final Integer BULK_SIZE = 200;
+
+    @IsTest
+    static void shouldProcessWhenConditionMet() {
+        List<{{Object}}> {{objectVar}}List = build{{ObjectName}}List(1, {{matchingValue}});
+
+        Test.startTest();
+        insert {{objectVar}}List;
+        Test.stopTest();
+
+        List<{{Object}}> resultList = [SELECT Id, {{TriggerField}}, {{ResultField}} FROM {{Object}} WHERE Name LIKE :(TEST_PREFIX + '%')];
+        Assert.areEqual(1, resultList.size(), 'All records should be inserted');
+        for ({{Object}} resultRec : resultList) {
+            Assert.areEqual({{expectedValue}}, resultRec.{{ResultField}}, 'Result field should be set when the condition is met');
+        }
+    }
+
+    @IsTest
+    static void shouldSkipWhenConditionNotMet() {
+        List<{{Object}}> {{objectVar}}List = build{{ObjectName}}List(1, {{nonMatchingValue}});
+
+        Test.startTest();
+        insert {{objectVar}}List;
+        Test.stopTest();
+
+        List<{{Object}}> resultList = [SELECT Id, {{TriggerField}}, {{ResultField}} FROM {{Object}} WHERE Name LIKE :(TEST_PREFIX + '%')];
+        Assert.areEqual(1, resultList.size(), 'All records should be inserted');
+        for ({{Object}} resultRec : resultList) {
+            Assert.areEqual({{unchangedValue}}, resultRec.{{ResultField}}, 'Result field should not change when the condition is not met');
+        }
+    }
+
+    @IsTest
+    static void shouldHandleBulkRecords() {
+        List<{{Object}}> {{objectVar}}List = build{{ObjectName}}List(BULK_SIZE, {{matchingValue}});
+
+        Test.startTest();
+        insert {{objectVar}}List;
+        Test.stopTest();
+
+        List<{{Object}}> resultList = [SELECT Id, {{TriggerField}}, {{ResultField}} FROM {{Object}} WHERE Name LIKE :(TEST_PREFIX + '%')];
+        Assert.areEqual(BULK_SIZE, resultList.size(), 'All records should be inserted');
+        for ({{Object}} resultRec : resultList) {
+            Assert.areEqual({{expectedValue}}, resultRec.{{ResultField}}, 'Result field should be set when the condition is met');
+        }
+    }
+
+    private static List<{{Object}}> build{{ObjectName}}List(Integer recordCountInt, {{TriggerFieldType}} triggerValue) {
+        List<{{Object}}> {{objectVar}}List = new List<{{Object}}>();
+        for (Integer i = 0; i < recordCountInt; i++) {
+            {{Object}} {{objectVar}}Rec = new {{Object}}();
+            {{objectVar}}Rec.Name = TEST_PREFIX + i;
+            {{objectVar}}Rec.{{TriggerField}} = triggerValue;
+            // Set the other required fields here
+            {{objectVar}}List.add({{objectVar}}Rec);
+        }
+        return {{objectVar}}List;
+    }
+}

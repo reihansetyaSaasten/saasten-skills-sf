@@ -5,7 +5,7 @@ paths:
 
 # Standar LWC Saasten
 
-- Ikuti CLAUDE.md, docs/coding-standards.md bagian LWC, dan rule `metadata-naming` (nama komponen `lwc_<Name>`).
+- Ikuti CLAUDE.md, rule `metadata-naming` (nama komponen `lwc_<Name>`), dan docs/coding-standards.md bagian LWC bila ada.
 - Data baca-saja lewat @wire atau Apex `@AuraEnabled(cacheable=true)`.
 - Tangani state loading, error, dan data kosong.
 - Pakai base components (lightning-card, lightning-datatable) sebelum membuat komponen sendiri.

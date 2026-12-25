@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.9.0 · 2026-12-25
+Penamaan dan pola Trigger Action Framework tidak berubah.
+- Skill baru: `saasten-fsd-analysis`, `saasten-flow`, `saasten-lwc`, `saasten-debug`. Bagian yang belum diatur standar
+  Saasten ditandai (Usulan)
+- `ta-trigger-scaffold` diganti nama menjadi `saasten-taf`. Hapus folder `ta-trigger-scaffold` lama di project atau
+  laptop setelah update supaya skill tidak muncul dobel
+- `saasten-taf`: template dipisah per event (insert, update, delete) karena interface TAF berbeda; sebelumnya
+  hanya cocok untuk update. Template test sekarang punya assertion. Tambah tabel event dan placeholder
+- `saasten-apex-standards` dan rule `apex-standards`: tambah access mode per versi API (API 67 default user mode,
+  `WITH SECURITY_ENFORCED` tidak bisa dipakai); skill memuat tabel penamaan metadata
+- Review kode digabung ke `apex-review`; mode Review di `saasten-apex-standards` dihapus
+- `apex-review` dan `omnistudio-review`: checklist ada di dalam skill, file `docs/` project dibaca bila ada, `git diff`
+  dipakai bila project memakai git
+- `saasten-cursor-prompt`: tawaran langsung membuat rencana di chat yang sama; varian task merujuk ke skill terkait
+- Rule `lwc-standards` dan `omnistudio`: rujukan `docs/` hanya bila file ada
+- `scripts/install.sh` sekarang bisa langsung dijalankan di macOS/Linux (sebelumnya "Permission denied")
+
 ## 0.8.1 · 2026-12-21
 - `saasten-cursor-prompt`: tidak lagi menanyakan atau menyebut "perbandingan Manual vs AI" di klarifikasi
 
